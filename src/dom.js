@@ -5,6 +5,8 @@ let currentUnit = "C";
 let lastWeather = null;
 
 const unitToggle = document.querySelector("#unit-toggle");
+const searchButton = document.querySelector('#search-form button[type="submit"]');
+const loadingEl = document.querySelector("#loading");
 
 const weatherSection = document.querySelector("#weather");
 const errorMessage = document.querySelector("#error-message");
@@ -65,6 +67,16 @@ function clearError() {
   errorMessage.textContent = "";
 }
 
+function showLoading() {
+  loadingEl.hidden = false;
+  searchButton.disabled = true;
+}
+
+function hideLoading() {
+  loadingEl.hidden = true;
+  searchButton.disabled = false;
+}
+
 function toggleUnit() {
   currentUnit = currentUnit === "C" ? "F" : "C";
   unitToggle.textContent = currentUnit === "C" ? "°F" : "°C";
@@ -74,4 +86,11 @@ function toggleUnit() {
   }
 }
 
-export { displayWeather, displayError, clearError, toggleUnit };
+export {
+  displayWeather,
+  displayError,
+  clearError,
+  toggleUnit,
+  showLoading,
+  hideLoading,
+};
