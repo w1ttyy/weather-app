@@ -1,5 +1,5 @@
 import { fahrenheitToCelsius, mphToKmh } from "./units.js";
-import { degreesToCompass } from "./format.js";
+import { degreesToCompass, formatDateTime } from "./format.js";
 
 let currentUnit = "C";
 let lastWeather = null;
@@ -39,7 +39,7 @@ function displayWeather(weather) {
   lastWeather = weather;
 
   locationEl.textContent = weather.location;
-  datetimeEl.textContent = `${weather.date} ${weather.time}`;
+  datetimeEl.textContent = formatDateTime(weather.date, weather.time);
   tempEl.textContent = formatTemp(weather.temp);
   conditionsEl.textContent = weather.conditions;
   feelsLikeEl.textContent = `Feels like ${formatTemp(weather.feelsLike)}`;
