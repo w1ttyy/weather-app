@@ -57,6 +57,7 @@ function displayWeather(weather) {
 function displayError(message) {
   errorMessage.textContent = message;
   weatherSection.hidden = true;
+  lastWeather = null;
 }
 
 function clearError() {
