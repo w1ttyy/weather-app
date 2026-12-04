@@ -3,21 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>weather-app</title>
+    <title>Weather App</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="src/app.js"></script>
   </head>
   <body>
-    <form id="search-form">
-      <label for="location-input">Location</label>
-      <input
-        type="text"
-        id="location-input"
-        name="location-input"
-        placeholder="location-input"
-        required
-      />
-      <button type="submit">Search</button>
-    </form>
+    <header>
+      <form id="search-form">
+        <label for="location-input">Location</label>
+        <input
+          type="text"
+          id="location-input"
+          name="location"
+          placeholder="Enter a city"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <p id="error-message"></p>
+
+    <main id="weather" hidden>
+      <section class="card card-main">
+        <h2 id="location"></h2>
+        <p id="datetime"></p>
+        <p id="temp"></p>
+        <p id="conditions"></p>
+        <p id="feels-like"></p>
+      </section>
+
+      <div class="card">
+        <span class="card-label">Humidity</span>
+        <span class="card-value" id="humidity"></span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">Pressure</span>
+        <span class="card-value" id="pressure"></span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">UV index</span>
+        <span class="card-value" id="uv-index"></span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">Cloud cover</span>
+        <span class="card-value" id="cloud-cover"></span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">Wind</span>
+        <span class="card-value" id="wind-speed"></span>
+        <span class="card-value" id="wind-dir"></span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">Precipitation</span>
+        <span class="card-value" id="precip-prob"></span>
+      </div>
+    </main>
   </body>
 </html>

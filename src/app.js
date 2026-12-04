@@ -1,5 +1,6 @@
 import { getWeather } from "./api.js";
 import { processWeather } from "./weather.js";
+import { displayWeather, displayError, clearError } from "./dom.js";
 
 const weatherForm = document.querySelector("#search-form");
 const locationInput = document.querySelector("#location-input");
@@ -8,9 +9,12 @@ async function handleSearch(location) {
   try {
     const weather = await getWeather(location);
     const processedWeather = processWeather(weather);
-    console.log(processedWeather);
+
+    clearError();
+    displayWeather(processedWeather);
   } catch (error) {
     console.error(error);
+    displayError("Location not found");
   }
 }
 
