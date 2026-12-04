@@ -1,4 +1,5 @@
 import { fahrenheitToCelsius, mphToKmh } from "./units.js";
+import { degreesToCompass } from "./format.js";
 
 let currentUnit = "C";
 let lastWeather = null;
@@ -48,7 +49,7 @@ function displayWeather(weather) {
   uvIndexEl.textContent = weather.uvIndex;
   cloudCoverEl.textContent = `${weather.cloudCover} %`;
   windSpeedEl.textContent = formatWind(weather.windSpeed);
-  windDirEl.textContent = `${weather.windDir}°`;
+  windDirEl.textContent = degreesToCompass(weather.windDir);
   precipProbEl.textContent = `${weather.precipProb} %`;
 
   weatherSection.hidden = false;
