@@ -1,16 +1,23 @@
 import { getWeather } from "./api.js";
 import { processWeather } from "./weather.js";
 
-async function testWeather() {
-  try {
-    const weather = await getWeather("Trnava");
+const weatherForm = document.querySelector("#search-form");
+const locationInput = document.querySelector("#location-input");
 
+async function handleSearch(location) {
+  try {
+    const weather = await getWeather(location);
     const processedWeather = processWeather(weather);
-    console.log(weather);
     console.log(processedWeather);
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 }
 
-testWeather();
+weatherForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const location = locationInput.value.trim();
+  if (!location) return;
+  handleSearch(location);
+  locationInput.value = "";
+});
