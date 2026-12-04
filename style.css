@@ -121,6 +121,12 @@ header button {
     text-align: center;
 }
 
+#weather-icon {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto;
+}
+
 #temp {
     font-size: 4rem;
     font-weight: 300;
