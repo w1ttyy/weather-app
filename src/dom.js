@@ -1,3 +1,10 @@
+import { fahrenheitToCelsius, mphToKmh } from "./units.js";
+
+let currentUnit = "C";
+let lastWeather = null;
+
+const unitToggle = document.querySelector("#unit-toggle");
+
 const weatherSection = document.querySelector("#weather");
 const errorMessage = document.querySelector("#error-message");
 
@@ -15,18 +22,32 @@ const windSpeedEl = document.querySelector("#wind-speed");
 const windDirEl = document.querySelector("#wind-dir");
 const precipProbEl = document.querySelector("#precip-prob");
 
+function formatTemp(f) {
+  const value = currentUnit === "C" ? fahrenheitToCelsius(f) : f;
+  return `${Math.round(value)}°${currentUnit}`;
+}
+
+function formatWind(mph) {
+  if (currentUnit === "C") {
+    return `${Math.round(mphToKmh(mph))} km/h`;
+  }
+  return `${Math.round(mph)} mph`;
+}
+
 function displayWeather(weather) {
+  lastWeather = weather;
+
   locationEl.textContent = weather.location;
   datetimeEl.textContent = `${weather.date} ${weather.time}`;
-  tempEl.textContent = `${weather.temp}°F`;
+  tempEl.textContent = formatTemp(weather.temp);
   conditionsEl.textContent = weather.conditions;
-  feelsLikeEl.textContent = `Feels like ${weather.feelsLike}°F`;
+  feelsLikeEl.textContent = `Feels like ${formatTemp(weather.feelsLike)}`;
 
   humidityEl.textContent = `${weather.humidity} %`;
   pressureEl.textContent = `${weather.pressure} hPa`;
   uvIndexEl.textContent = weather.uvIndex;
   cloudCoverEl.textContent = `${weather.cloudCover} %`;
-  windSpeedEl.textContent = `${weather.windSpeed} mph`;
+  windSpeedEl.textContent = formatWind(weather.windSpeed);
   windDirEl.textContent = `${weather.windDir}°`;
   precipProbEl.textContent = `${weather.precipProb} %`;
 
@@ -42,4 +63,13 @@ function clearError() {
   errorMessage.textContent = "";
 }
 
-export { displayWeather, displayError, clearError };
+function toggleUnit() {
+  currentUnit = currentUnit === "C" ? "F" : "C";
+  unitToggle.textContent = currentUnit === "C" ? "°F" : "°C";
+
+  if (lastWeather !== null) {
+    displayWeather(lastWeather);
+  }
+}
+
+export { displayWeather, displayError, clearError, toggleUnit };

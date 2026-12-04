@@ -1,9 +1,12 @@
 import { getWeather } from "./api.js";
 import { processWeather } from "./weather.js";
-import { displayWeather, displayError, clearError } from "./dom.js";
+import { displayWeather, displayError, clearError, toggleUnit } from "./dom.js";
 
 const weatherForm = document.querySelector("#search-form");
 const locationInput = document.querySelector("#location-input");
+const unitToggle = document.querySelector("#unit-toggle");
+
+unitToggle.addEventListener("click", toggleUnit);
 
 async function handleSearch(location) {
   try {
