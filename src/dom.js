@@ -40,6 +40,9 @@ function formatWind(mph) {
 function displayWeather(weather) {
   lastWeather = weather;
 
+  // CSS picks the background from this attribute, e.g. body[data-weather="rain"]
+  document.body.dataset.weather = weather.icon;
+
   locationEl.textContent = weather.location;
   datetimeEl.textContent = formatDateTime(weather.date, weather.time);
   tempEl.textContent = formatTemp(weather.temp);
@@ -61,6 +64,7 @@ function displayError(message) {
   errorMessage.textContent = message;
   weatherSection.hidden = true;
   lastWeather = null;
+  delete document.body.dataset.weather;
 }
 
 function clearError() {

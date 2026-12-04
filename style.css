@@ -16,6 +16,44 @@ body {
     padding: 2rem 1rem;
 }
 
+/* Background by weather: dom.js sets <body data-weather="..."> from the API's
+   "icon" field. Anything not listed keeps the default blue gradient above. */
+body[data-weather="clear-day"] {
+    background: linear-gradient(to bottom, #1c6fd1, #4fb3f0);
+}
+
+body[data-weather="clear-night"] {
+    background: linear-gradient(to bottom, #0b1a2e, #24476b);
+}
+
+body[data-weather="partly-cloudy-day"] {
+    background: linear-gradient(to bottom, #3f6f9c, #78a3c8);
+}
+
+body[data-weather="partly-cloudy-night"] {
+    background: linear-gradient(to bottom, #141e30, #34506f);
+}
+
+body[data-weather="cloudy"] {
+    background: linear-gradient(to bottom, #4e5a73, #7d879c);
+}
+
+body[data-weather="rain"] {
+    background: linear-gradient(to bottom, #263646, #4c6a85);
+}
+
+body[data-weather="snow"] {
+    background: linear-gradient(to bottom, #5a76a6, #8ea6cc);
+}
+
+body[data-weather="fog"] {
+    background: linear-gradient(to bottom, #5f6878, #8c94a3);
+}
+
+body[data-weather="wind"] {
+    background: linear-gradient(to bottom, #1f3a4a, #4a7489);
+}
+
 header {
     display: flex;
     align-items: center;
